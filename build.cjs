@@ -18,3 +18,5 @@ fs.mkdirSync(output);
 for (const file of files) fs.copyFileSync(path.join(root, file), path.join(output, file));
 fs.cpSync(path.join(root, 'images'), path.join(output, 'images'), { recursive: true });
 console.log('Amplify website ready in dist/');
+
+require('./promotions/generate.cjs').generate(output);

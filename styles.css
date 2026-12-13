@@ -232,3 +232,16 @@
 .submission-reload-hint{font-family:'DM Sans',Arial,sans-serif;font-size:12px;font-weight:400;color:var(--muted);animation:submission-hint-fade .6s ease-out both}
 @keyframes submission-hint-fade{from{opacity:0}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){.submission-reload-hint{animation:none}}
+
+/* Homepage campaign navigation; native disclosure supports keyboard and touch. */
+.offers-dropdown{position:relative}
+.offers-dropdown summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px;list-style:none;white-space:nowrap}
+.offers-dropdown summary::-webkit-details-marker{display:none}
+.offers-dropdown-links{position:absolute;top:100%;right:0;z-index:30;width:250px;padding:8px;background:var(--ink);border:1px solid #666;border-radius:5px;box-shadow:0 8px 24px #0004}
+.offers-dropdown-links a{display:block;text-align:left;padding:12px;min-height:44px;border-radius:3px}
+.offers-dropdown-links a:hover,.offers-dropdown-links a:focus-visible{background:var(--blue)}
+.offers-dropdown[open] .offers-dropdown-links{animation:offers-expand .3s ease-out}
+@keyframes offers-expand{from{clip-path:inset(0 0 100% 0);opacity:0}to{clip-path:inset(0 0 0 0);opacity:1}}
+@media(prefers-reduced-motion:reduce){.offers-dropdown[open] .offers-dropdown-links{animation:none}}
+@media(min-width:651px) and (max-width:850px){.header:has(.offers-dropdown){height:auto;min-height:100px;flex-wrap:wrap;gap:8px;padding-block:15px}.header:has(.offers-dropdown) nav{width:100%;justify-content:space-between;gap:12px}}
+@media(max-width:650px){.offers-dropdown-links{position:static;width:100%;margin-top:4px;box-shadow:none}.offers-dropdown summary{justify-content:center}.header:has(.offers-dropdown) nav{max-height:calc(100dvh - 100px);overflow-y:auto}}

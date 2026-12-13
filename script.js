@@ -1,4 +1,4 @@
-/* Set this to the full API Gateway POST URL, including its stage and route. */
+﻿/* Set this to the full API Gateway POST URL, including its stage and route. */
 const CONTACT_API_URL = 'https://sxe7pylr44.execute-api.us-east-2.amazonaws.com/default/sendProjectEmail';
 const form = document.querySelector('#contact-form');
 const status = document.querySelector('#form-status');
@@ -77,6 +77,18 @@ form?.addEventListener('submit', async event => {
     phone: value('phone'),
     project: `Service: ${value('service')}\n\n${value('message')}`
   };
+  // Only the estimate page supplies this context; the homepage payload is unchanged.
+  const estimateContext = window.VitoEstimateContext;
+  if (estimateContext) {
+    const offer = estimateContext.offer;
+    payload.project += '\n\nEstimate request context\n' + [
+      `Offer: ${JSON.stringify(offer?.id || 'Not specified')}`,
+      `Offer project type: ${JSON.stringify(offer?.projectType || 'Not specified')}`,
+      `Promotion: ${JSON.stringify(offer?.savings || 'Not specified')}`,
+      `Advertising attribution: ${JSON.stringify(estimateContext.attribution)}`,
+      `Submitted at (browser time): ${new Date().toISOString()}`
+    ].join('\n');
+  }
   submitting = true;
   const button = form.querySelector('[type="submit"]');
   button.disabled = true;
@@ -134,4 +146,39 @@ form?.addEventListener('submit', async event => {
 if (form && CONTACT_API_URL) {
   form.querySelector('.form-note').textContent = 'Submit your details to request a free consultation.';
 }
-document.querySelector('#year').textContent = new Date().getFullYear();
+const yearLabel = document.querySelector('#year');
+if (yearLabel) yearLabel.textContent = new Date().getFullYear();
+
+// Hover disclosure on desktop; native details retains click/touch and keyboard support.
+document.querySelectorAll('.offers-dropdown').forEach(dropdown => {
+  let closeTimer;
+  const cancelClose = () => clearTimeout(closeTimer);
+  const close = () => { cancelClose(); dropdown.open = false; };
+  dropdown.addEventListener('pointerenter', event => {
+    if (event.pointerType !== 'mouse') return;
+    cancelClose();
+    dropdown.open = true;
+  });
+  dropdown.addEventListener('pointerleave', event => {
+    if (event.pointerType !== 'mouse') return;
+    closeTimer = setTimeout(() => {
+      if (!dropdown.contains(document.activeElement)) close();
+    }, 150);
+  });
+  dropdown.addEventListener('focusin', cancelClose);
+  dropdown.addEventListener('focusout', event => {
+    if (!dropdown.contains(event.relatedTarget) && !dropdown.matches(':hover')) close();
+  });
+  dropdown.addEventListener('keydown', event => {
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      event.stopPropagation();
+      close();
+      dropdown.querySelector('summary').focus();
+    }
+  });
+  document.addEventListener('click', event => {
+    if (!dropdown.contains(event.target)) close();
+  });
+});
+
