@@ -24,7 +24,7 @@ At the owner's request, inquiry storage is deferred. The estimate form now uses 
 
 The form uses the existing five-field contract (`firstName`, `lastName`, `email`, `phone`, `project`). The form is copied verbatim from the homepage: first name, last name, phone, email, service and project message. Its shared handler includes the selected service and message, plus valid incoming offer context, advertising query pairs and a timestamp labeled as browser time. ZIP, budget, timeline and offer-specific questions are no longer collected, as requested. The API must respond with HTTP success and `{ "message": "Project request received" }` before confirmation appears. This confirms API acceptance, not inbox delivery or durable inquiry storage. The external Lambda source is not in this repository; backend offer allowlist validation cannot be verified in the existing email endpoint. The frontend validates the offer before including it in the email.
 
-Meta PageView remains active. Email-only responses never trigger Meta Lead. The earlier backend validation scaffold remains deferred. The frontend uses the shared homepage email handler and does not support saved-inquiry mode. The endpoint is configured in script.js; promotions/config.js retains the matching endpoint as reference.
+Meta PageView remains active. At the user request, confirmed email API acceptance now triggers one Meta Lead on the estimate page. This does not claim database storage or inbox delivery. The earlier backend validation scaffold remains deferred. The frontend uses the shared homepage email handler and does not support saved-inquiry mode. The endpoint is configured in script.js; promotions/config.js retains the matching endpoint as reference.
 
 The form now uses the exact homepage HTML, shared styles and submission handler, including the light form panel, identical labels/placeholders, Submit button and confirmation behavior. The surrounding estimate page remains charcoal. Header and footer reuse the homepage components.
 
@@ -81,7 +81,7 @@ The Lambda deployment entry must export `createHandler({saveOnce, allowedOrigin}
 
 Grant the estimate Lambda only the required table reads and transactional writes; give SES permission only to the notification worker. Configure exact-origin CORS for POST/OPTIONS and Content-Type, endpoint throttling, and log retention. Storage retention/deletion policy and appropriate abuse protection require owner decisions. Do not expose any AWS credentials to the browser.
 
-Success contract: HTTP 200 JSON `{ "accepted": true, "saved": true, "requestId": "<same UUID>", "offer": "<validated identifier>" }`. Validation returns 400; storage failure returns 503. The frontend requires all four response fields before confirming success. A UUID is reused across retries for unchanged input, changed when input changes. Input is retained on failure; simultaneous submissions and repeated submits after success are prevented. A refresh creates a fresh form and fires no Lead.
+Success contract: HTTP 200 JSON `{ "accepted": true, "saved": true, "requestId": "<same UUID>", "offer": "<validated identifier>" }`. Validation returns 400; storage failure returns 503. This is a future contract: the current email frontend does not use it. Restoring storage would require a corresponding frontend integration and a request UUID reused across retries for unchanged input. Input is retained on failure; simultaneous submissions and repeated submits after success are prevented. A refresh creates a fresh form and fires no Lead.
 
 ## Photos and uploads
 
@@ -91,7 +91,7 @@ Photo upload controls are intentionally absent until secure storage exists. Requ
 
 ## Meta tracking
 
-No existing Meta Pixel or consent manager was found. The promotion-only client initializes pixel `1688319202995541` once per document and sends one PageView. The shared HTML has the requested noscript fallback. This is a multipage site, so no virtual navigation events are needed. In future saved-inquiry mode only, a single Lead with only `offer_name` is sent after the strict saved-success response; tracking exceptions or blocked scripts do not interrupt submissions. CTA clicks and failures send no Lead. If a global pixel or consent manager is added, consolidate initialization and route both JavaScript and the noscript fallback through its controls before launch.
+No existing Meta Pixel or consent manager was found. The promotion-only client initializes pixel `1688319202995541` once per document and sends one PageView. The shared HTML has the requested noscript fallback. This is a multipage site, so no virtual navigation events are needed. A single Lead is sent only after an HTTP success response containing `message: "Project request received"`. Valid offer URLs attach only `offer_name` (basement, bathroom, roofing, chimney or spring). Requests without a valid offer send a generic Lead without offer parameters. Customer details never enter the event. A callback guard and the shared form submission guard prevent duplicate events. Page loads, refreshes, invalid forms and failed responses do not send Lead; tracking exceptions or blocked scripts do not interrupt submissions. CTA clicks and failures send no Lead. If a global pixel or consent manager is added, consolidate initialization and route both JavaScript and the noscript fallback through its controls before launch.
 
 ## Approval and remaining launch requirements
 
@@ -109,6 +109,7 @@ Browser layout, actual Meta network delivery, real storage/SES delivery, secure 
 
 ## Reference-inspired visual update
 The five offer pages now use promotions/landing.cjs for a centered campaign layout with a deadline strip, slate-blue hero, overlapping image, savings panel, icon benefits, service chips, FAQs and closing CTA. Existing website photos are explicitly captioned as inspiration pending verification; replace them with approved service-specific images through each offer's images configuration. The estimate form and existing website pages remain unchanged.
+
 
 
 

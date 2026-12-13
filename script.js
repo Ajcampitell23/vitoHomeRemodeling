@@ -113,6 +113,9 @@ form?.addEventListener('submit', async event => {
     const result = await response.json();
     if (result.message !== 'Project request received') throw new Error('Unexpected response');
     submitted = true;
+    // A confirmed email acceptance counts as an estimate conversion.
+    // Tracking failures must not change the successful submission state.
+    try { estimateContext?.onEmailAccepted?.(); } catch {}
     form.classList.add('is-submitted');
     for (const child of form.children) {
       if (child !== status) child.inert = true;

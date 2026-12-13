@@ -30,11 +30,19 @@
   if (!form) return;
   const id=incoming.get('offer');
   const offer=validOffer(id) ? config.offers[id] : null;
+  let leadTracked=false;
   // The shared homepage handler sends the email. This context adds attribution
   // without adding any visible fields or a second submission listener.
   window.VitoEstimateContext={
     offer:offer ? {id:offer.id,projectType:offer.projectType,savings:offer.savings} : null,
-    attribution:Array.from(incoming.entries()).filter(([key])=>key!=='offer')
+    attribution:Array.from(incoming.entries()).filter(([key])=>key!=='offer'),
+    onEmailAccepted() {
+      if(leadTracked) return;
+      leadTracked=true;
+      if(typeof window.fbq==='function') {
+        window.fbq('track','Lead',offer ? {offer_name:offer.id} : {});
+      }
+    }
   };
   if(offer) {
     document.getElementById('estimate-heading').textContent=offer.formHeading;
@@ -46,5 +54,5 @@
       document.getElementById('estimate-terms').append(p);
     }
   }
-  // Email-only mode: no Meta Lead event or saved-inquiry claim.
+  // Email-only mode: Lead means confirmed API acceptance, not stored inquiry or inbox delivery.
 })();

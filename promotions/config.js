@@ -27,7 +27,7 @@
   const config = {
     offers, deadline,
     // Email-only mode uses the same API contract as the homepage contact form.
-    // No storage confirmation or Meta Lead event is inferred from an email response.
+    // Meta Lead records confirmed email API acceptance; storage is deferred.
     submissionMode: 'email',
     apiUrl: 'https://sxe7pylr44.execute-api.us-east-2.amazonaws.com/default/sendProjectEmail',
     privacyUrl: '', pixelId: '1688319202995541'
