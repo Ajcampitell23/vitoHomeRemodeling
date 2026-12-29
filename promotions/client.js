@@ -28,7 +28,9 @@
   } catch { /* Tracking must never interrupt an inquiry. */ }
   const form = document.getElementById('contact-form');
   if (!form) return;
-  const id=incoming.get('offer');
+  // An embedded form belongs to its page, even if a different offer is in the URL.
+  const campaign = form.closest('[data-offer]');
+  const id = campaign ? campaign.dataset.offer : incoming.get('offer');
   const offer=validOffer(id) ? config.offers[id] : null;
   let leadTracked=false;
   // The shared homepage handler sends the email. This context adds attribution
@@ -45,10 +47,11 @@
     }
   };
   if(offer) {
-    document.getElementById('estimate-heading').textContent=offer.formHeading;
-    document.getElementById('estimate-copy').textContent=offer.formDescription;
     const services={basement:'Interior remodeling',bathroom:'Interior remodeling',roofing:'Roofing & leak repairs',chimney:'Gutters & exterior repairs',spring:'Interior remodeling'};
     form.elements.service.value=services[offer.id];
+    if (campaign) return;
+    document.getElementById('estimate-heading').textContent=offer.formHeading;
+    document.getElementById('estimate-copy').textContent=offer.formDescription;
     for(const text of offer.terms) {
       const p=document.createElement('p');p.textContent=text;
       document.getElementById('estimate-terms').append(p);

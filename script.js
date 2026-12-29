@@ -27,11 +27,12 @@ document.addEventListener('keydown', event => {
   }
 });
 function validationMessage(id, value) {
+  if (!value && ['lastName', 'service', 'message'].includes(id)) return '';
   if (['firstName', 'lastName'].includes(id) && (value.length < 1 || value.length > 80 || !/\p{L}/u.test(value) || /[\r\n<>]/.test(value))) return 'Please enter a name (1–80 characters).';
   if (id === 'email' && (value.length > 254 || !/^[A-Z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[A-Z0-9!#$%&'*+/=?^_`{|}~-]+)*@(?:[A-Z0-9](?:[A-Z0-9-]*[A-Z0-9])?\.)+[A-Z]{2,63}$/i.test(value))) return 'Enter a valid email, such as you@example.com.';
   if (id === 'phone' && (!/^[+\d\s().-]+$/.test(value) || value.replace(/\D/g, '').length < 10 || value.replace(/\D/g, '').length > 15 || value.length > 25)) return 'Enter a phone number with 10–15 digits.';
   if (id === 'service' && !Array.from(form.elements.service.options).some(option => option.value && option.value === value)) return 'Please select a service.';
-  if (id === 'message' && (value.length < 20 || value.length > 2000)) return 'Please include 20–2,000 characters about your project.';
+  if (id === 'message' && value.length > 2000) return 'Please use 2,000 characters or fewer.';
   return '';
 }
 
@@ -70,14 +71,15 @@ form?.addEventListener('submit', async event => {
     return;
   }
   const value = id => form.elements[id].value.trim();
+  const optionalValue = id => value(id) || 'left empty';
   const payload = {
     firstName: value('firstName'),
-    lastName: value('lastName'),
+    lastName: optionalValue('lastName'),
     email: value('email'),
     phone: value('phone'),
-    project: `Service: ${value('service')}\n\n${value('message')}`
+    project: `Service: ${optionalValue('service')}\n\n${optionalValue('message')}`
   };
-  // Only the estimate page supplies this context; the homepage payload is unchanged.
+  // Offer pages and the standalone estimate page supply promotion details.
   const estimateContext = window.VitoEstimateContext;
   if (estimateContext) {
     const offer = estimateContext.offer;
@@ -91,6 +93,7 @@ form?.addEventListener('submit', async event => {
   }
   submitting = true;
   const button = form.querySelector('[type="submit"]');
+  const buttonLabel = button.textContent;
   button.disabled = true;
   button.textContent = 'Sending...';
   form.setAttribute('aria-busy', 'true');
@@ -128,7 +131,8 @@ form?.addEventListener('submit', async event => {
       hint.textContent = '(reload to send another email)';
       status.append(hint);
     }, 1000);
-    setTimeout(() => {
+    // Keep the confirmation in view on offer pages, where reviews precede the form.
+    if (!estimateContext) setTimeout(() => {
       const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       document.querySelector('#google-reviews')?.scrollIntoView({
         behavior: reducedMotion ? 'instant' : 'smooth',
@@ -141,7 +145,7 @@ form?.addEventListener('submit', async event => {
     clearTimeout(timeout);
     submitting = false;
     button.disabled = submitted;
-    button.textContent = 'Submit';
+    button.textContent = buttonLabel;
     form.removeAttribute('aria-busy');
     if (submitted) status.focus();
   }
@@ -151,6 +155,25 @@ if (form && CONTACT_API_URL) {
 }
 const yearLabel = document.querySelector('#year');
 if (yearLabel) yearLabel.textContent = new Date().getFullYear();
+
+document.querySelectorAll('.copy-phone').forEach(button => {
+  const number = button.querySelector('span');
+  const feedback = button.parentElement.querySelector('.copy-status');
+  let resetTimer;
+  button.addEventListener('click', async () => {
+    // Let visitors select part of the number without replacing their clipboard.
+    const selection = window.getSelection();
+    if (selection && !selection.isCollapsed && number.contains(selection.anchorNode)) return;
+    clearTimeout(resetTimer);
+    try {
+      await navigator.clipboard.writeText(number.textContent.trim());
+      feedback.textContent = 'Copied!';
+    } catch {
+      feedback.textContent = 'Select the number and copy it manually.';
+    }
+    resetTimer = setTimeout(() => { feedback.textContent = ''; }, 3000);
+  });
+});
 
 // Hover disclosure on desktop; native details retains click/touch and keyboard support.
 document.querySelectorAll('.offers-dropdown').forEach(dropdown => {

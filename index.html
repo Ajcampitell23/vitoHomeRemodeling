@@ -6,8 +6,8 @@
   <meta name="description" content="Family-owned home remodeling and repairs in Greater Pittsburgh. Talk directly with Vito about roofing, gutters, exterior repairs, and interior remodeling.">
   <meta name="theme-color" content="#262626">
   <title>Vito Home Remodeling | Built on trust. Made for home.</title>
-  <link rel="stylesheet" href="styles.css">
-  <script src="script.js" defer></script>
+  <link rel="stylesheet" href="styles.css?v=phone-actions">
+  <script src="script.js?v=phone-actions" defer></script>
 
   <script src="scroll-cue.js" defer></script>
   <script src="reviews.js" defer></script>
@@ -17,17 +17,62 @@
   <div class="site-header" id="top"><header class="header container">
     <a class="brand" href="#" aria-label="Vito Home Remodeling home"><img class="brand-logo" src="images/branding/Metallic%20Geometric%20Architecture%20Emblem.png" alt="" width="56" height="48"><span>Vito<span class="brand-sub">Home Remodeling</span></span></a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation">Menu <span aria-hidden="true">&#9776;</span></button>
-    <nav id="navigation" aria-label="Main navigation"><a href="index.html" aria-current="page">Home</a><a href="services.html">Our services</a><a href="faq.html">FAQs</a><a href="#contact-form" class="button button-small">Get a free estimate</a></nav>
+    <nav id="navigation" aria-label="Main navigation">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="services.html">Our services</a>
+      <a href="faq.html">FAQs</a>
+      <details class="offers-dropdown">
+        <summary>Winter offers</summary>
+        <div class="offers-dropdown-links">
+          <a href="/offers/bathroom">Bathroom remodeling</a>
+          <a href="/offers/chimney">Chimney repair</a>
+          <a href="/offers/roofing">Roof replacement</a>
+        </div>
+      </details>
+      <a href="#contact-form" class="button button-small">Get a free estimate</a>
+    </nav>
   </header></div>
   <main id="main">
     <section class="hero hero-background" aria-labelledby="hero-title">
       <p class="eyebrow hero-tagline"><span class="dot" aria-hidden="true"></span> YOUR PITTSBURGH RESIDENTIAL AND COMMERCIAL PROPERTY EXPERTS <span class="dot" aria-hidden="true"></span></p>
-      <div class="hero-copy"><h1 id="hero-title">Repairs &amp;<br>remodeling made<br>to last a <em>lifetime.</em></h1><div class="hero-actions"><a href="#contact-form" class="button">Let&#8217;s talk about your project</a><span class="hero-action-divider">or</span><a class="button" href="services.html">Explore our services</a></div><div class="hero-note">Free consultations <span class="separator">/</span> Fully insured</div></div>
+      <div class="hero-copy">
+        <h1 id="hero-title">Repairs &amp;<br>remodeling made<br>to last a <em>lifetime.</em></h1>
+        <div class="hero-actions">
+          <a href="#contact-form" class="button">Get my FREE estimate!</a>
+          <span class="hero-action-divider">or</span>
+          <a class="button hero-services" href="services.html">Explore Our Services</a>
+          <a class="button contact-phone" href="tel:+14128534627">Call or Text Vito Now</a>
+        </div>
+        <div class="hero-note">Free consultations <span class="separator">/</span> Fully insured</div>
+      </div>
     <div class="scroll-cue-slot"><a class="scroll-cue" href="#contact"><span class="scroll-cue-arrow" aria-hidden="true">&#8595;</span><span>Scroll to discover more</span></a></div>
     </section>
 
-    <section id="contact" class="contact section" aria-labelledby="contact-title"><div class="container contact-grid"><div class="contact-copy"><p class="eyebrow">LET&#8217;S MAKE YOUR HOME BETTER</p><h2 id="contact-title">Your next project<br>is one click away.</h2><p>Fill out the form with your contact information, select a service, and tell us about your project. Then click Submit to request a free consultation.</p><div class="contact-direct"><p>Our business phone line is available 24/7. Please call at any time for assistance, or email us directly with your project details.</p><a class="contact-phone" href="tel:+14128534627">(412) 853-4627</a><a class="contact-email" href="mailto:Vito@vitohomeremodeling.com">Vito@vitohomeremodeling.com</a></div></div>
-      <form id="contact-form" class="contact-form" novalidate><h3>What can we help you with?</h3><p class="form-intro">All fields are required.</p><div class="form-row"><div class="field"><label for="firstName">First name</label><input id="firstName" name="firstName" autocomplete="given-name" minlength="1" maxlength="80" required placeholder="First name" aria-describedby="firstName-error"><span class="error" id="firstName-error"></span></div><div class="field"><label for="lastName">Last name</label><input id="lastName" name="lastName" autocomplete="family-name" minlength="1" maxlength="80" required placeholder="Last name" aria-describedby="lastName-error"><span class="error" id="lastName-error"></span></div></div><div class="field"><label for="phone">Phone</label><input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="25" required placeholder="(412) 555-0123" aria-describedby="phone-error"><span class="error" id="phone-error"></span></div><div class="field"><label for="email">Email address</label><input id="email" name="email" type="email" autocomplete="email" maxlength="254" required placeholder="you@example.com" aria-describedby="email-error"><span class="error" id="email-error"></span></div><div class="field"><label for="service">I&#8217;m interested in&#8230;</label><select id="service" name="service" required aria-describedby="service-error"><option value="">Select a service</option><option>Roofing & leak repairs</option><option>Gutters & exterior repairs</option><option>Interior remodeling</option><option>Commercial repairs</option><option>Something else</option></select><span class="error" id="service-error"></span></div><div class="field"><label for="message">Tell us about your project</label><textarea id="message" name="message" rows="3" minlength="20" maxlength="2000" required placeholder="What do you have in mind? Include your neighborhood and any project details." aria-describedby="message-error"></textarea><span class="error" id="message-error"></span></div><div class="honeypot" aria-hidden="true"><label for="website">Leave this field empty</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div><button class="button submit-button" type="submit">Submit</button><p class="form-note">Submit your details to request a free consultation.</p><p id="form-status" role="status" aria-live="polite"></p><noscript><p>Enable JavaScript to submit this form, or <a href="mailto:Vito@vitohomeremodeling.com">email Vito directly</a> or call (412) 853-4627.</p></noscript></form></div></section>
+    <section id="contact" class="contact section" aria-labelledby="contact-title">
+      <div class="container contact-grid">
+        <div class="contact-copy">
+          <p class="eyebrow">LET&#8217;S MAKE YOUR HOME BETTER</p>
+          <h2 id="contact-title">Your next project<br>is one click away.</h2>
+          <div class="contact-direct">
+            <p>Call, text, or email Vito directly.</p>
+            <div class="desktop-phone">
+              <button type="button" class="copy-phone" title="Copy phone number" aria-label="Copy Vito’s phone number, (412) 853-4627">
+                <span>(412) 853-4627</span>
+                <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h1"/></svg>
+              </button>
+              <span class="copy-status" role="status"></span>
+            </div>
+            <a class="button contact-phone" href="tel:+14128534627">
+              <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 3H4a1 1 0 0 0-1 1c0 9.4 7.6 17 17 17a1 1 0 0 0 1-1v-4l-5-2-2 2a15 15 0 0 1-6-6l2-2-2-5Z"/></svg>
+              (412) 853-4627
+            </a>
+            <a class="button contact-email" href="mailto:Vito@vitohomeremodeling.com">
+              <svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m3 6 9 7 9-7"/></svg>
+              Vito@vitohomeremodeling.com
+            </a>
+          </div>
+        </div>
+      <form id="contact-form" class="contact-form" novalidate><h3>What can we help you with?</h3><p class="form-intro">Fields marked with * are required.</p><div class="form-row"><div class="field"><label for="firstName">First name <span aria-hidden="true">*</span></label><input id="firstName" name="firstName" autocomplete="given-name" minlength="1" maxlength="80" required placeholder="First name" aria-describedby="firstName-error"><span class="error" id="firstName-error"></span></div><div class="field"><label for="lastName">Last name</label><input id="lastName" name="lastName" autocomplete="family-name" minlength="1" maxlength="80" placeholder="Last name" aria-describedby="lastName-error"><span class="error" id="lastName-error"></span></div></div><div class="field"><label for="phone">Phone <span aria-hidden="true">*</span></label><input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="25" required placeholder="(412) 555-0123" aria-describedby="phone-error"><span class="error" id="phone-error"></span></div><div class="field"><label for="email">Email address <span aria-hidden="true">*</span></label><input id="email" name="email" type="email" autocomplete="email" maxlength="254" required placeholder="you@example.com" aria-describedby="email-error"><span class="error" id="email-error"></span></div><div class="field"><label for="service">I&#8217;m interested in&#8230;</label><select id="service" name="service" aria-describedby="service-error"><option value="">Select a service</option><option>Roofing & leak repairs</option><option>Gutters & exterior repairs</option><option>Interior remodeling</option><option>Commercial repairs</option><option>Something else</option></select><span class="error" id="service-error"></span></div><div class="field"><label for="message">Tell us about your project</label><textarea id="message" name="message" rows="3" maxlength="2000" placeholder="What do you have in mind? Include your neighborhood and any project details." aria-describedby="message-error"></textarea><span class="error" id="message-error"></span></div><div class="honeypot" aria-hidden="true"><label for="website">Leave this field empty</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div><button class="button submit-button" type="submit">Get my FREE estimate!</button><p class="form-note">Submit your details to request a free consultation.</p><p id="form-status" role="status" aria-live="polite"></p><noscript><p>Enable JavaScript to submit this form, or <a href="mailto:Vito@vitohomeremodeling.com">email Vito directly</a> or call (412) 853-4627.</p></noscript></form></div></section>
     <section class="credentials" aria-labelledby="credentials-title">
       <div class="container">
         <div class="credentials-heading"><p class="eyebrow">CONFIDENCE IN EVERY PROJECT</p><h2 id="credentials-title">Our credentials, promises, and outstanding reviews</h2></div>

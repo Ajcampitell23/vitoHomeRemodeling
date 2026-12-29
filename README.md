@@ -16,7 +16,7 @@ Open `index.html` in a browser. No build step or dependencies are needed. The pa
 
 The form matches the supplied SES Lambda handler. `CONTACT_API_URL` at the top of `script.js` is configured to `https://sxe7pylr44.execute-api.us-east-2.amazonaws.com/default/sendProjectEmail`. Valid submissions POST to this endpoint. Submission tests replace the URL with a mocked endpoint and never send live requests.
 
-Requests use POST with `Content-Type: application/json` and exactly these fields: `firstName`, `lastName`, `email`, `phone`, and `project`. The project field combines the selected service and message. First name, last name, email, phone, service, and message are required. Names allow 1-80 characters; email requires an @ and dotted domain; phone requires 10-15 digits; message requires 20-2,000 characters. The honeypot and inline validation remain enabled.
+Requests use POST with `Content-Type: application/json` and exactly these fields: `firstName`, `lastName`, `email`, `phone`, and `project`. The project field combines the selected service and message. Only first name, phone and email are required. Blank last name, service and project message values are sent as `left empty`. Names allow up to 80 characters. Email requires an @ and a dotted domain. Phone requires 10-15 digits. The optional message allows up to 2,000 characters. The honeypot and inline validation remain enabled.
 
 The submit button is disabled while sending. A successful response must be HTTP 2xx with the Lambda's JSON message `Project request received`. Errors preserve the entered details; ambiguous network failures do not retry automatically. Requests time out after 20 seconds. No browser AWS credentials are needed. The separate direct contact links remain available.
 

@@ -1,22 +1,12 @@
 ﻿# Winter promotion implementation and launch handoff
 
-## Winter offers dropdown: hidden pending owner approval
+## Winter offers dropdown
 
-The dropdown has been removed from the homepage until the owner approves the promotional pages. Generated offer and estimate headers reuse the homepage header, so rebuilding also removes the dropdown there. Exact offer URLs continue to work; noindex remains enabled.
-
-To restore it, insert the following markup in `index.html` inside `#navigation`, immediately after the FAQs link and before the Get a free estimate button, then run `node build.cjs`:
-
-```html
-<details class="offers-dropdown"><summary>Winter offers</summary><div class="offers-dropdown-links"><a href="/offers/basement">Basement renovation</a><a href="/offers/bathroom">Bathroom remodeling</a><a href="/offers/roofing">Roof replacement</a><a href="/offers/chimney">Chimney repair</a><a href="/offers/spring-remodel">Spring remodeling credit</a><a href="/request-estimate">Request an estimate</a></div></details>
-```
-
-The supporting code is intentionally retained:
+The homepage navigation in `index.html` includes Winter offers between FAQs and Get a free estimate. The five offer pages and the estimate page reuse this header when you run `node build.cjs`. The Services and FAQs pages keep their own navigation.
 
 - `styles.css`: `.offers-dropdown`, `.offers-dropdown-links`, and the `offers-expand` animation. No arrow; a 300 ms downward reveal/fade; reduced-motion support; dropdown becomes inline within the mobile menu.
 - `script.js`: mouse hover opens it; leaving waits 150 ms before closing unless focus is inside; Escape and outside click close it. Native details keeps click, touch and keyboard support.
-- The six links cover all five offers and the shared estimate page. No extra library is needed.
-
-Do not restore the dropdown automatically; wait for the user's instruction after owner approval. CSS and JavaScript do nothing when the markup is absent.
+- The dropdown lists only Bathroom remodeling, Chimney repair and Roof replacement.
 
 ## Current email-only mode (December 12, 2026)
 
@@ -24,9 +14,9 @@ At the owner's request, inquiry storage is deferred. The estimate form now uses 
 
 The form uses the existing five-field contract (`firstName`, `lastName`, `email`, `phone`, `project`). The form is copied verbatim from the homepage: first name, last name, phone, email, service and project message. Its shared handler includes the selected service and message, plus valid incoming offer context, advertising query pairs and a timestamp labeled as browser time. ZIP, budget, timeline and offer-specific questions are no longer collected, as requested. The API must respond with HTTP success and `{ "message": "Project request received" }` before confirmation appears. This confirms API acceptance, not inbox delivery or durable inquiry storage. The external Lambda source is not in this repository; backend offer allowlist validation cannot be verified in the existing email endpoint. The frontend validates the offer before including it in the email.
 
-Meta PageView remains active. At the user request, confirmed email API acceptance now triggers one Meta Lead on the estimate page. This does not claim database storage or inbox delivery. The earlier backend validation scaffold remains deferred. The frontend uses the shared homepage email handler and does not support saved-inquiry mode. The endpoint is configured in script.js; promotions/config.js retains the matching endpoint as reference.
+Meta PageView remains active. Confirmed email API acceptance triggers one Meta Lead on the offer pages and the standalone estimate page. This does not claim database storage or inbox delivery. The earlier backend validation scaffold remains deferred. The frontend uses the shared homepage email handler and does not support saved-inquiry mode. The endpoint is configured in script.js; promotions/config.js retains the matching endpoint as reference.
 
-The form now uses the exact homepage HTML, shared styles and submission handler, including the light form panel, identical labels/placeholders, Submit button and confirmation behavior. The surrounding estimate page remains charcoal. Header and footer reuse the homepage components.
+The form now uses the exact homepage HTML, shared styles and submission handler, including the light form panel, identical labels/placeholders, Get my FREE estimate! button and confirmation behavior. The surrounding estimate page remains charcoal. Header and footer reuse the homepage components.
 
 `node verify-estimate-email.cjs` tests all offers, notification contents, attribution, duplicate prevention, invalid input, network/API errors and blocked tracking using mocks. No live email was sent. A live browser acceptance/email delivery check is still needed on an allowed origin (CORS must permit the preview or website origin).
 
@@ -49,7 +39,7 @@ One build-time HTML template creates five service pages. One configuration store
 - https://www.vitohomeremodeling.com/offers/spring-remodel
 - https://www.vitohomeremodeling.com/request-estimate
 
-These are intended production URLs, not deployed changes. The homepage dropdown is temporarily removed pending owner approval. No sitemap entries are added. All six pages carry `noindex, nofollow`. These routes remain reachable by their exact URLs; they do not require authentication. Each landing page links only to its own estimate offer, never to another promotion. Incoming query pairs are preserved, including duplicate values, with `offer` replaced by the correct identifier.
+The URLs above are intended for production. All six pages carry `noindex, nofollow` and have no sitemap entries. The estimate buttons on each page select the corresponding offer and preserve incoming query pairs, including duplicate values.
 
 ## Hosting
 
@@ -107,8 +97,9 @@ Run `node build.cjs`, `node verify-promotions.cjs`, `node verify.cjs`, `node ver
 
 Browser layout, actual Meta network delivery, real storage/SES delivery, secure uploads, and Amplify rewrite/refresh behavior require preview integration verification before launch. Automated source checks are not substitutes for those checks.
 
-## Reference-inspired visual update
-The five offer pages now use promotions/landing.cjs for a centered campaign layout with a deadline strip, slate-blue hero, overlapping image, savings panel, icon benefits, service chips, FAQs and closing CTA. Existing website photos are explicitly captioned as inspiration pending verification; replace them with approved service-specific images through each offer's images configuration. The estimate form and existing website pages remain unchanged.
+## Offer page forms
+
+The five offer pages use `promotions/landing.cjs` to display the shared contact form below the FAQs. The header and hero buttons still link to the standalone estimate page. The embedded form takes its offer ID from the surrounding section, so a conflicting query parameter cannot change which promotion the visitor requests. The standalone page uses the offer ID in its URL.
 
 
 

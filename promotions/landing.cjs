@@ -11,12 +11,31 @@ const icons = [
   '<rect x="7" y="7" width="34" height="26" rx="2"/><path d="M3 39h42M19 33v6m10-6v6"/>',
   '<path d="m24 4 11 6v13l-11 6-11-6V10l11-6Zm-11 6 11 6 11-6M24 16v13M13 23 2 29v13l11 6 11-6V29m-22 0 11 6 11-6m-11 6v13M35 23l11 6v13l-11 6-11-6m0-13 11 6 11-6m-11 6v13"/>'
 ];
-module.exports = function landing(o, cta) {
+module.exports = function landing(o, cta, form) {
  const p=presentation[o.id];
  // Existing website imagery is illustrative until its project provenance is approved.
  const images=o.images.length ? o.images : [{src:'/images/'+p.photo,alt:o.id==='roofing' ? 'Roofing imagery from the Vito website' : o.id==='chimney' ? 'Exterior remodeling imagery from the Vito website' : 'Interior remodeling imagery from the Vito website'}];
  const photo=(im,i)=>`<figure class="campaign-photo"><img src="${esc(im.src)}" alt="${esc(im.alt)}" width="${im.width || 1000}" height="${im.height || 560}"${im.position ? ` style="object-position:${esc(im.position)}"` : ''} ${i ? 'loading="lazy"' : 'fetchpriority="high"'}>${im.caption ? `<figcaption>${esc(im.caption)}</figcaption>` : ''}</figure>`;
- return `<section class="campaign-hero"><div class="container"><p class="eyebrow">${esc(o.projectType)} · WINTER OFFER</p><h1>${esc(o.headline)}</h1><p class="campaign-intro">${esc(o.description)}.<br>Request an estimate by ${o.deadline}.</p>${cta(o)}<p class="hero-caption">Let’s make more of your home.</p>${photo(images[0],0)}</div></section><section class="container campaign-offer"><p class="eyebrow">WINTER ${esc(o.projectType)} OFFER</p><h2>${o.id==='spring' ? '$1,000 PROJECT CREDIT' : '$'+o.amount.toLocaleString('en-US')+' OFF'}</h2><p>${esc(o.savings)} on qualifying work · Estimate requests by ${o.deadline}</p>${o.terms.map(t=>`<p>${esc(t)}</p>`).join('')}</section><section class="container campaign-benefits"><h2>${esc(p.heading)}</h2><div class="benefits">${o.benefits.map((b,i)=>`<article><svg viewBox="0 0 48 52" width="48" height="52" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true">${icons[i]}</svg><h3>${esc(p.labels[i])}</h3><p>${esc(b)}</p></article>`).join('')}</div></section>${o.elements.length ? `<section class="campaign-scope"><div class="container"><h2>See what’s possible</h2><ul>${o.elements.map(e=>`<li>${esc(e)}</li>`).join('')}</ul><p>Project elements depend on the agreed scope and are not automatically included in the promotion.</p></div></section>` : ''}${images.length>1 ? `<section class="container campaign-gallery"><h2>Project inspiration</h2><div>${images.slice(1).map((im,i)=>photo(im,i+1)).join('')}</div></section>` : ''}<section class="container campaign-reviews"><h2>What our customers say</h2><section id="google-reviews" class="google-reviews" aria-label="Google reviews"><p id="reviews-status" role="status">Loading Google reviews...</p><div id="google-reviews-content" aria-busy="true"></div><button id="reviews-retry" class="button" hidden>Try again</button></section></section><section class="container campaign-faq"><h2>Your project questions, answered</h2>${o.faqs.map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</section><section class="campaign-final"><div class="container"><h2>${esc(p.closing)}</h2>${cta(o)}<p>${esc(o.savings)} · Request an estimate by ${o.deadline}.</p></div></section>`;
+ return `<section class="campaign-hero">
+  <div class="container">
+    <h1>${esc(o.headline)}</h1>
+    <section class="campaign-offer">
+      <p class="eyebrow">WINTER ${esc(o.projectType)} OFFER</p>
+      <h2>${o.id==='spring' ? '$1,000 PROJECT CREDIT' : '$'+o.amount.toLocaleString('en-US')+' OFF'}</h2>
+      ${o.terms.map(t=>`<p>${esc(t)}</p>`).join('')}
+    </section>
+    ${cta(o)}
+    ${photo(images[0],0)}
+  </div>
+</section>
+<section class="container campaign-benefits"><h2>${esc(p.heading)}</h2><div class="benefits">${o.benefits.map((b,i)=>`<article><svg viewBox="0 0 48 52" width="48" height="52" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true">${icons[i]}</svg><h3>${esc(p.labels[i])}</h3><p>${esc(b)}</p></article>`).join('')}</div></section>${images.length>1 ? `<section class="container campaign-gallery"><h2>Project inspiration</h2><div>${images.slice(1).map((im,i)=>photo(im,i+1)).join('')}</div></section>` : ''}<section class="container campaign-reviews"><h2>What our customers say</h2><section id="google-reviews" class="google-reviews" aria-label="Google reviews"><p id="reviews-status" role="status">Loading Google reviews...</p><div id="google-reviews-content" aria-busy="true"></div><button id="reviews-retry" class="button" hidden>Try again</button></section></section><section class="container campaign-faq"><h2>Your project questions, answered</h2>${o.faqs.map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</section>
+<section class="campaign-final" data-offer="${esc(o.id)}" aria-labelledby="offer-form-title">
+  <div class="container">
+    <h2 id="offer-form-title">${esc(p.closing)}</h2>
+    <p class="campaign-reminder">${esc(o.savings)} &middot; Request an estimate by ${o.deadline}.</p>
+    ${form}
+  </div>
+</section>`;
 };
 
 

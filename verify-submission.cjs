@@ -3,19 +3,23 @@ const vm = require('node:vm');
 const assert = require('node:assert/strict');
 const source = fs.readFileSync('script.js', 'utf8').replace(/const CONTACT_API_URL = '[^']*';/, "const CONTACT_API_URL = '';");
 
-async function run({ configured = true, code = 200, fail = false, phone = '(412) 555-0123', invalid = false, reducedMotion = false, missingReviews = false, website = '' } = {}) {
+async function run({ configured = true, code = 200, fail = false, phone = '(412) 555-0123', invalid = false, reducedMotion = false, missingReviews = false, website = '', minimal = false, missing } = {}) {
   const values = { firstName: ' Jane ', lastName: ' Doe ', email: 'jane@example.com', phone, service: 'Interior remodeling', message: 'Please help remodel our kitchen.', website };
+  if (minimal) Object.assign(values, { lastName: '   ', service: '', message: '\n ' });
+  if (missing) values[missing] = '   ';
   const element = value => ({ value, textContent: '', attributes: {}, classes: new Set(), addEventListener() {}, setAttribute(name, value) { this.attributes[name] = value; }, removeAttribute(name) { delete this.attributes[name]; }, getAttribute(name) { return this.attributes[name]; }, focus() { this.focused = true; } });
   const status = element('');
   status.children = [];
   status.append = child => status.children.push(child);
   const button = element('');
+  button.textContent = 'Get my FREE estimate!';
   const form = element('');
   form.classList = { add: name => form.classes.add(name) };
   form.elements = Object.fromEntries(Object.entries(values).map(([id, value]) => [id, element(value)]));
   form.elements.service.options = [{ value: 'Interior remodeling' }];
   form.children = [...Object.values(form.elements), button, status];
-  form.querySelector = () => button;
+  const note = element('');
+  form.querySelector = selector => selector === '.form-note' ? note : button;
   let submit;
   form.addEventListener = (event, handler) => { if (event === 'submit') submit = handler; };
   const scrolls = [];
@@ -44,6 +48,9 @@ async function run({ configured = true, code = 200, fail = false, phone = '(412)
   const first = submit({ preventDefault() {} });
   const second = submit({ preventDefault() {} });
   await Promise.all([first, second]);
+  assert.equal(button.textContent, 'Get my FREE estimate!');
+  assert.equal(form.elements.lastName.value, values.lastName);
+  assert.equal(form.elements.service.value, values.service);
   assert.equal(form.elements.message.value, values.message);
   assert.equal(status.children.length, 0, 'Reload hint is not shown immediately');
   assert.equal(scrolls.length, 0, 'Do not scroll before the delay');
@@ -55,13 +62,18 @@ async function run({ configured = true, code = 200, fail = false, phone = '(412)
     assert.equal(status.textContent, 'Unable to submit this request. Please contact Vito by phone or email.');
     return;
   }
+  if (missing) {
+    assert.equal(calls.length, 0);
+    assert.equal(form.elements[missing].focused, true);
+    return;
+  }
   if (configured && phone) {
     assert.equal(calls.length, 1, 'Block duplicate in-flight submissions');
     assert.equal(calls[0].options.method, 'POST');
     assert.equal(calls[0].options.headers['Content-Type'], 'application/json');
     assert.deepEqual(JSON.parse(calls[0].options.body), {
-      firstName: 'Jane', lastName: 'Doe', email: values.email, phone,
-      project: 'Service: Interior remodeling\n\nPlease help remodel our kitchen.'
+      firstName: 'Jane', lastName: minimal ? 'left empty' : 'Doe', email: values.email, phone,
+      project: minimal ? 'Service: left empty\n\nleft empty' : 'Service: Interior remodeling\n\nPlease help remodel our kitchen.'
     });
     const success = code === 200 && !fail && !invalid;
     assert.equal(button.disabled, success);
@@ -104,6 +116,9 @@ async function run({ configured = true, code = 200, fail = false, phone = '(412)
 }
 (async () => {
   await run();
+  await run({ minimal: true });
+  await run({ minimal: true, fail: true });
+  for (const missing of ['firstName', 'phone', 'email']) await run({ minimal: true, missing });
   await run({ website: 'https://spam.example' });
   await run({ website: ' ' });
   await run({ reducedMotion: true });

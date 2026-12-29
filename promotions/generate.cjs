@@ -31,7 +31,7 @@ function shell(title, content, offer) {
   return `<!doctype html><html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow"><title>${esc(title)} | Vito Home Remodeling</title>
-<link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/promotions/offers.css?v=homepage-form">
+<link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/promotions/offers.css?v=offer-position">
 <script src="/promotions/config.js" defer></script><script src="/promotions/client.js" defer></script>
 <script src="/script.js" defer></script>${offer ? '<script src="/reviews.js" defer></script>' : ''}
 </head><body class="${offer ? 'campaign-page' : 'estimate-page'}">
@@ -43,15 +43,17 @@ ${content}
 <div class="campaign-contact container"><a href="tel:+14128534627">(412) 853-4627</a><a href="mailto:Vito@vitohomeremodeling.com">Vito@vitohomeremodeling.com</a>${privacy}<p>Offer eligibility and scheduling are subject to confirmation.</p></div>
 </main>${campaignFooter()}</body></html>`;
 }
-function landing(o) { return shell(o.projectType, require('./landing.cjs')(o, cta), o); }
-function field(name,label,type='text',extra='') { return `<div class="field"><label for="${name}">${label}</label><input id="${name}" name="${name}" type="${type}" ${extra}></div>`; }
-function estimate() {
+function landing(o) { return shell(o.projectType, require('./landing.cjs')(o, cta, contactForm()), o); }
+function contactForm() {
   const home = fs.readFileSync(path.join(__dirname, '../index.html'), 'utf8');
   const form = home.match(/<form id="contact-form"[\s\S]*?<\/form>/);
   if (!form) throw new Error('Homepage contact form was not found');
+  return form[0];
+}
+function estimate() {
   return shell('Request an Estimate', `<section class="container estimate-layout promo-section">
 <div class="contact-copy"><p class="eyebrow">LET’S MAKE YOUR HOME BETTER</p><h1 id="estimate-heading">Request an Estimate</h1><p id="estimate-copy">Tell us about your project using the form.</p><p>Request an estimate by ${config.deadline}. Offer eligibility and scheduling are subject to confirmation.</p><div id="estimate-terms"></div><div class="contact-direct"><p>Prefer to talk about your project? Call or email Vito directly.</p><a class="contact-phone" href="tel:+14128534627">(412) 853-4627</a><a class="contact-email" href="mailto:Vito@vitohomeremodeling.com">Vito@vitohomeremodeling.com</a></div></div>
-${form[0]}</section>`);
+${contactForm()}</section>`);
 }
 exports.generate = output => {
   fs.mkdirSync(path.join(output,'promotions'),{recursive:true});
