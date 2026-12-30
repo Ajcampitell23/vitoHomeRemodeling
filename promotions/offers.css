@@ -9,14 +9,27 @@
 .campaign-page .campaign-hero .button:hover{background:#d9e0e8;color:#262626}
 .campaign-hero{text-align:center;background:linear-gradient(to bottom,var(--blue) 0%,var(--blue) 85%,var(--ink) 85%,var(--ink) 100%);color:#fff;padding:22px 0 0}
 .campaign-page .campaign-hero h1{font-size:clamp(32px,4.2vw,52px);line-height:1.08;font-weight:800;letter-spacing:-1.5px;max-width:880px;margin:0 auto}
-.campaign-hero .offer-cta{margin-bottom:20px}
+.campaign-actions{display:flex;align-items:center;justify-content:center;gap:16px;margin-bottom:20px}
+@media(max-width:480px){
+  .campaign-actions{gap:10px}
+  .campaign-page .campaign-hero .campaign-actions .button{padding-inline:12px}
+}
+@media(max-width:359px){
+  .campaign-actions{flex-direction:column;align-items:stretch;gap:6px}
+}
 .campaign-page .campaign-photo{position:relative;margin:0;overflow:hidden;border-radius:9px;box-shadow:0 5px 14px #0002}
+.campaign-photo picture{display:block}
 .campaign-page .campaign-photo img{width:100%;height:auto;aspect-ratio:1.98;object-fit:cover;display:block}
+.campaign-page .campaign-photo img.comparison{aspect-ratio:auto;object-fit:contain}
 .campaign-photo figcaption{position:absolute;bottom:12px;right:12px;max-width:calc(100% - 24px);padding:5px 9px;border-radius:4px;color:#fff;background:#262626de;font-size:11px}
 .campaign-page .campaign-offer{max-width:960px;background:#30353d;border:1px solid #485565;border-radius:12px;text-align:center;padding:20px 24px;margin:20px auto}
 .campaign-page .campaign-offer .eyebrow{display:flex;align-items:center;justify-content:center;gap:18px;font-size:11px;letter-spacing:2px;margin:0 auto 6px}
 .campaign-offer .eyebrow:before,.campaign-offer .eyebrow:after{content:'';width:45px;height:1px;background:#a8c4e0}
 .campaign-page .campaign-offer h2{font-size:clamp(32px,5vw,58px);letter-spacing:-1.8px;color:var(--cream);font-weight:800}
+.offer-options{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;max-width:740px;margin:12px auto 0}
+.offer-options small{display:block;font-size:17px;font-weight:500;letter-spacing:0;line-height:1.5}
+.offer-options>small{color:#a8c4e0;font-weight:700}
+@media(max-width:600px){.offer-options{grid-template-columns:1fr;gap:6px}.offer-options small{font-size:15px}}
 .campaign-page .campaign-offer p:not(.eyebrow){font-size:13px;margin:5px auto 0}
 .campaign-benefits{text-align:center;padding:24px 0 32px}
 .campaign-page h2{font-size:clamp(25px,3vw,34px);letter-spacing:-.8px}

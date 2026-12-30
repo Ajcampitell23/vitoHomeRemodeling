@@ -102,6 +102,9 @@
 .credential-list{display:grid;grid-template-columns:1fr 1fr;gap:18px 20px;list-style:none;padding:0;margin:0;font-size:13px}
 .credential-list li{display:flex;align-items:baseline;gap:9px}
 .credential-list span{color:#a8c4e0;font-weight:700}
+@media(min-width:901px),(min-width:401px) and (max-width:600px){
+  .credential-list li:last-child:nth-child(odd){grid-column:1 / -1;justify-self:center}
+}
 @media(max-width:900px){.credentials-content{gap:20px}.credential-list{grid-template-columns:1fr;font-size:12px}}
 @media(max-width:600px){.credentials-content{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.credential-list{grid-column:1 / -1;grid-row:2;grid-template-columns:1fr 1fr;max-width:440px;width:100%;margin-inline:auto}.credential-badge{height:120px;padding:12px}.credential-angi{grid-column:2;grid-row:1}}
 @media(max-width:400px){.credential-list{grid-template-columns:1fr;max-width:230px}}
@@ -147,6 +150,7 @@
 .site-footer .footer{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:24px;align-items:center}
 .site-footer .footer-brand{justify-self:start}
 .site-footer .footer>p{text-align:center;margin:0}
+.site-footer .footer-registration{font-size:12px;font-weight:600}
 .site-footer .back-to-top{justify-self:end;min-height:44px}
 @media(max-width:900px){.site-footer .footer{grid-template-columns:1fr auto;gap:20px}.site-footer .footer>p{grid-column:1 / -1;grid-row:2;width:100%;padding-top:16px;border-top:1px solid #485565}.site-footer .back-to-top{grid-column:2;grid-row:1}}
 @media(max-width:400px){.site-footer .footer{grid-template-columns:1fr}.site-footer .footer-brand,.site-footer .back-to-top{justify-self:center}.site-footer .back-to-top{grid-column:1;grid-row:2}.site-footer .footer>p{grid-row:3}}
@@ -208,7 +212,7 @@
 @media(max-width:1100px){.site-footer .footer{grid-template-columns:1fr auto}.site-footer .footer-actions{grid-column:2;grid-row:1}.site-footer .footer>p{grid-column:1 / -1;grid-row:2;width:100%;padding-top:16px;border-top:1px solid #485565}}
 @media(max-width:650px){.site-footer .footer{grid-template-columns:1fr}.site-footer .footer-brand{justify-self:center}.site-footer .footer-actions{grid-column:1;grid-row:2;justify-self:center;justify-content:center;flex-wrap:wrap}.site-footer .footer>p{grid-row:3}}
 /* Full-width homepage truck photo. */
-.hero.hero-background{width:100%;margin:0;display:flex;flex-direction:column;justify-content:center;gap:24px;min-height:calc(100svh - 100px);padding:32px max(24px,calc((100% - 1160px)/2)) 20px;background-color:var(--ink);background-image:linear-gradient(rgba(15,23,32,.64),rgba(15,23,32,.74)),url('images/branding/herotruck.png');background-size:cover;background-position:center;color:#fff}
+.hero.hero-background{--hero-photo:url('images/branding/herotruck-desktop.webp');width:100%;margin:0;display:flex;flex-direction:column;justify-content:center;gap:24px;min-height:calc(100svh - 100px);padding:32px max(24px,calc((100% - 1160px)/2)) 20px;background-color:var(--ink);background-image:linear-gradient(rgba(15,23,32,.64),rgba(15,23,32,.74)),var(--hero-photo);background-size:cover;background-position:center;color:#fff}
 .hero-background .hero-tagline{max-width:1000px;color:#fff}
 .hero-background .hero-tagline .dot{background:#a8c4e0}
 .hero-background .hero-copy{width:100%;max-width:760px}
@@ -220,7 +224,7 @@
 .hero-background .scroll-cue-slot{width:100%;min-height:54px;margin-top:auto}
 .hero-background .scroll-cue{color:#fff}
 .hero-background .scroll-cue.is-floating{background:var(--ink);border-color:#65788e;color:#fff}
-@media(max-width:650px){.hero.hero-background{min-height:calc(100svh - 82px);padding:26px 18px 18px;gap:22px;background-position:52% center}.hero-background h1{font-size:clamp(42px,10vw,60px)}.hero-background .hero-tagline{font-size:11px}.hero-background .intro{font-size:14px}}
+@media(max-width:650px){.hero.hero-background{--hero-photo:url('images/branding/herotruck-mobile.webp');min-height:calc(100svh - 82px);padding:26px 18px 18px;gap:22px;background-position:52% center}.hero-background h1{font-size:clamp(42px,10vw,60px)}.hero-background .hero-tagline{font-size:11px}.hero-background .intro{font-size:14px}}
 .services-page .about{margin-block:30px 38px}
 .services-page .about-copy h1.signature{font-family:Georgia,serif;font-weight:400;font-size:32px;letter-spacing:normal;line-height:1.15;margin-top:0}
 @media(max-width:650px){.services-page .about{margin-block:20px 28px}.services-page .about-copy h1.signature{font-size:30px}}

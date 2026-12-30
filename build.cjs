@@ -4,7 +4,7 @@ const path = require('node:path');
 const root = __dirname;
 const output = path.join(root, 'dist');
 const files = [
-  'index.html', 'services.html', 'faq.html', 'styles.css',
+  'index.html', 'services.html', 'faq.html', 'robots.txt', 'sitemap.xml', 'styles.css',
   'script.js', 'slideshows.js', 'faq.js', 'scroll-cue.js', 'reviews.js'
 ];
 for (const file of [...files, 'images']) {

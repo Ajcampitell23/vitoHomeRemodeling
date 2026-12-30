@@ -6,12 +6,34 @@ const {validate,createHandler}=require('./backend/estimate-handler.cjs');
   for(const o of Object.values(offers)) {
     const html=fs.readFileSync('dist'+o.path+'/index.html','utf8');
     assert(html.includes('noindex, nofollow'));
+    const picture=html.match(/<figure class="campaign-photo">\s*<picture>([\s\S]*?)<\/picture>/)[1];
+    const photo=picture.match(/<img [^>]+>/)[0];
+    const {src,mobileSrc}=o.images[0];
+    assert(picture.includes(`<source media="(max-width:650px)" srcset="${mobileSrc}">`));
+    assert(photo.includes(`src="${src}"`));
+    assert(fs.statSync('dist'+mobileSrc).size < fs.statSync('dist'+src).size);
+    if(['bathroom','chimney','roofing'].includes(o.id)) {
+      assert(photo.includes('class="comparison"'));
+      assert(photo.includes('width="1774" height="887"'));
+      assert(photo.includes('before and after'));
+    }
     assert(html.includes(o.savings));assert(html.includes('January 31, 2027'));
     assert.equal((html.match(/class="campaign-offer"/g)||[]).length,1);
     assert(!html.includes('campaign-intro'));
     assert(!html.includes('on qualifying work'));
+    assert(html.includes('<a href="/offers/roofing">Roofing offer</a>'));
+    const actions=html.match(/<div class="campaign-actions">([\s\S]*?)<\/div>/)[1];
+    assert.equal(actions.trim().replace(/\s+/g,' '),
+      `<a class="button offer-cta" href="/request-estimate?offer=${o.id}">Get my Free Estimate!</a> <span>or</span> <a class="button" href="tel:+14128534627">Call Vito Now</a>`);
+    if(o.id==='roofing') {
+      const box=html.match(/<section class="campaign-offer">([\s\S]*?)<\/section>/)[1];
+      const savings='$1,500 off a roof replacement or $500 off a roof repair';
+      assert(box.replace(/<[^>]+>/g,'').toLowerCase().includes(savings));
+      assert.equal(o.savings,savings);
+      assert(o.formDescription.includes(savings));
+    }
     assert.match(html, /<section class="campaign-hero">\s*<div class="container">\s*<h1>/);
-    assert.match(html, /<\/h1>\s*<section class="campaign-offer">[\s\S]*?<\/section>\s*<a class="button offer-cta"[^>]*>[^<]*<\/a>\s*<figure class="campaign-photo">/);
+    assert.match(html, /<\/h1>\s*<section class="campaign-offer">[\s\S]*?<\/section>\s*<div class="campaign-actions">[\s\S]*?<\/div>\s*<figure class="campaign-photo">/);
     assert.equal((html.match(new RegExp('/request-estimate\\?offer='+o.id,'g'))||[]).length,2);
     assert(!html.includes('campaign-scope'));
     const final = html.match(/<section class="campaign-final"[^>]*>[\s\S]*?<\/section>/)[0];

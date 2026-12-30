@@ -2,7 +2,7 @@
 const path = require('node:path');
 const config = require('./config.js');
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const cta = o => `<a class="button offer-cta" href="/request-estimate?offer=${o.id}">${esc(o.cta)}</a>`;
+const cta = o => `<a class="button offer-cta" href="/request-estimate?offer=${o.id}">Get my Free Estimate!</a>`;
 const privacy = config.privacyUrl ? `<a href="${esc(config.privacyUrl)}">Privacy policy</a>` : '';
 function campaignHeader(offer) {
   // Reuse the actual homepage header so its navigation stays consistent.
@@ -31,8 +31,8 @@ function shell(title, content, offer) {
   return `<!doctype html><html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow"><title>${esc(title)} | Vito Home Remodeling</title>
-<link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/promotions/offers.css?v=offer-position">
-<script src="/promotions/config.js" defer></script><script src="/promotions/client.js" defer></script>
+<link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/promotions/offers.css?v=comparison">
+<script src="/promotions/config.js?v=roofing-offer" defer></script><script src="/promotions/client.js" defer></script>
 <script src="/script.js" defer></script>${offer ? '<script src="/reviews.js" defer></script>' : ''}
 </head><body class="${offer ? 'campaign-page' : 'estimate-page'}">
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=${config.pixelId}&ev=PageView&noscript=1" alt=""></noscript>

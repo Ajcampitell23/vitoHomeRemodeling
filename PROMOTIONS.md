@@ -6,7 +6,7 @@ The homepage navigation in `index.html` includes Winter offers between FAQs and 
 
 - `styles.css`: `.offers-dropdown`, `.offers-dropdown-links`, and the `offers-expand` animation. No arrow; a 300 ms downward reveal/fade; reduced-motion support; dropdown becomes inline within the mobile menu.
 - `script.js`: mouse hover opens it; leaving waits 150 ms before closing unless focus is inside; Escape and outside click close it. Native details keeps click, touch and keyboard support.
-- The dropdown lists only Bathroom remodeling, Chimney repair and Roof replacement.
+- The dropdown lists only Bathroom remodeling, Chimney repair and Roofing offer.
 
 ## Current email-only mode (December 12, 2026)
 
@@ -75,7 +75,33 @@ Success contract: HTTP 200 JSON `{ "accepted": true, "saved": true, "requestId":
 
 ## Photos and uploads
 
-The repository README explicitly says existing photos are not verified portfolio projects. No service photo is therefore presented as a completed Vito project. The current hero uses branded typography until approved photos are supplied in each offer's `images` array (`src`, `alt`, optional `caption`). The first image is the hero; subsequent images are gallery images. Use real basement, bathroom, roof and chimney photos and an eligible spring project. Before/after relationships must be confirmed. Clearly caption inspiration images if used. Existing live Google reviews are reused with their existing attribution and failure handling.
+The first image in each offer's `images` array is the main photo. The browser selects `mobileSrc` at widths up to 650px and `src` on larger screens. The bathroom, chimney and roofing comparisons use `comparison: true` so both halves and their labels stay visible. Existing site photos should not be described as completed Vito projects without verification.
+
+### Offer image sizes
+
+The responsive files live in `images/offers/` except for the original spring desktop AVIF. The shared header and footer use `images/branding/vito-logo.webp` on every page. Dimensions are in pixels and file sizes are in bytes.
+
+| Image | Desktop pixels | Desktop bytes | Mobile pixels | Mobile bytes |
+| --- | ---: | ---: | ---: | ---: |
+| Bathroom | 1,774 × 887 | 153,382 | 960 × 480 | 49,172 |
+| Chimney | 1,774 × 887 | 278,576 | 960 × 480 | 125,554 |
+| Roofing | 1,774 × 887 | 295,548 | 960 × 480 | 124,916 |
+| Basement | 1,448 × 1,086 | 159,332 | 960 × 720 | 84,658 |
+| Spring remodeling | 1,138 × 862 | 44,633 | 900 × 682 | 27,960 |
+| Shared logo | 184 × 152 | 11,108 | 184 × 152 | 11,108 |
+
+### Original files
+
+| Offer or placement | File | Pixels | Bytes |
+| --- | --- | ---: | ---: |
+| Bathroom | `images/interior/bathroom_before and after.png` | 1,774 × 887 | 2,318,028 |
+| Chimney | `images/roofing/chimney_beforeAfter.png` | 1,774 × 887 | 3,283,338 |
+| Roofing | `images/roofing/roofing_beforeafter.png` | 1,774 × 887 | 3,108,708 |
+| Basement | `images/miscellaneous/basmentOffer.png` | 1,448 × 1,086 | 2,674,370 |
+| Spring remodeling | `images/interior/interior1.avif` | 1,138 × 862 | 44,633 |
+| Shared header and footer logo | `images/branding/Metallic Geometric Architecture Emblem.png` | 1,380 × 1,140 | 583,958 |
+
+### Photo uploads
 
 Photo upload controls are intentionally absent until secure storage exists. Required implementation: a private S3 bucket with Block Public Access and encryption, short-lived restricted presigned uploads tied to a request ID, random server-owned object keys, explicit JPEG/PNG/WebP allowlist and size cap (suggested 10 MB), server-side signature/type/size verification, quarantine scanning and lifecycle cleanup of abandoned uploads. Save only validated object references in inquiries, email staff authenticated references, and never send photos to Meta. Add the upload control only after this integration is tested; optional uploads are currently unavailable.
 
